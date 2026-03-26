@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Copy tables from docs/F/MYSQL.md here
+// Note: Prisma requires explicit @id, @@map for MySQL
+
+model NguoiDung {
+  id              Int      @id @default(autoincrement())
+  tenDangNhap     String   @unique
+  email           String   @unique
+  matKhau         String
+  ten             String
+  ho              String
+  // ... other fields from MYSQL.md
+
+  @@map("nguoi_dung")
+}
+
+// Add all 28 tables similarly...
+// Full schema generation next step from SQL
