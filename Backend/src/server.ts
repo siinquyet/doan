@@ -1,40 +1,33 @@
-import express, { Request, Response } from 'express';
+import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import dotenv from 'dotenv';
-import { errorHandler } from './middlewares/errorHandler.js';
-import { notFound } from './middlewares/notFound.js';
-
-dotenv.config();
+import { PrismaClient } from '@prisma/client';
 
 const app = express();
+const prisma = new PrismaClient();
+
 const PORT = process.env.PORT || 3001;
 
-// Middlewares
+// Middleware
 app.use(helmet());
 app.use(cors({ origin: 'http://localhost:5173' }));
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
-// Health check
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ status: 'OK', timestamp: new Date().toISOString() });
+// Routes
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: 'Backend running!' });
 });
 
-// TODO: Import routes
-// app.use('/api/v1/auth', authRoutes);
-// app.use('/api/v1/courses', courseRoutes);
-
-// 404 handler
-app.use(notFound);
-
-// Global error handler
-app.use(errorHandler);
+// Basic API example
+app.get('/api/users', async (req, res) => {
+  try {
+    // const users = await prisma.user.findMany(); // After prisma setup
+    res.json({ users: [] });
+  } catch (error) {
+    res.status(500).json({ error: 'Internal error' });
+  }
+});
 
 app.listen(PORT, () => {
-  console.log(`🚀 LMS Backend running on http://localhost:${PORT}`);
-  console.log(`📊 Health: http://localhost:${PORT}/health`);
+  console.log(`🚀 Backend server running on http://localhost:${PORT}`);
 });
-
-export default app;
-

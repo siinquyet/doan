@@ -1,54 +1,29 @@
 {
-  "name": "lms-backend",
-  "version": "1.0.0",
-  "description": "LMS Backend - Node/Express/Prisma/MySQL",
-  "main": "dist/server.js",
+  "name": "fullstack-backend",
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "build": "tsc",
     "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:push": "prisma db push",
-    "db:studio": "prisma studio",
-    "lint": "biome check src",
-    "format": "biome format --write src"
+    "build": "tsc",
+    "start": "NODE_ENV=production node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "lint": "biome lint src"
   },
   "dependencies": {
-    "@prisma/client": "^5.15.0",
-    "bcryptjs": "^2.4.3",
+    "express": "^4.21.0",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
     "helmet": "^7.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "multer": "^1.4.5-lts.1",
-    "mysql2": "^3.11.0",
-    "pdfkit": "^0.15.0",
-    "prisma": "^5.15.0",
-    "zod": "^3.23.8"
+    "@prisma/client": "^5.20.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.8.3",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^4.17.25",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/multer": "^1.4.13",
-    "@types/node": "^22.19.15",
-    "prisma": "^5.15.0",
+    "@biomejs/biome": "1.8.3",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "@types/node": "^22.7.4",
+    "prisma": "^5.20.0",
     "tsx": "^4.19.1",
-    "typescript": "^5.5.3"
-  },
-  "prisma": {
-    "schema": "prisma/schema.prisma"
-  },
-  "keywords": [
-    "lms",
-    "express",
-    "prisma",
-    "mysql"
-  ],
-  "author": "LMS Team",
-  "license": "MIT"
+    "typescript": "^5.6.3",
+    "ts-node": "^10.9.2"
+  }
 }
